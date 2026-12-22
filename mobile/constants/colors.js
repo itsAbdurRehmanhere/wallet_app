@@ -57,4 +57,4 @@ export const THEMES = {
   ocean: oceanTheme,
 };
 
-export const COLORS = THEMES.ocean;
+export const COLORS = THEMES.coffee;

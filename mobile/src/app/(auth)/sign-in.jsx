@@ -1,14 +1,23 @@
 import { useSignIn } from "@clerk/expo/legacy";
 import { Link, useRouter } from "expo-router";
-import { Text, TextInput, TouchableOpacity, View, Image } from "react-native";
+import {
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+  Image,
+  ActivityIndicator,
+} from "react-native";
 import { useState } from "react";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
-import { styles } from "../../../assets/styles/auth.styles";
 import { Ionicons } from "@expo/vector-icons";
-import { COLORS } from "../../../constants/colors";
-import SplashLoader from "../../../components/SplashLoader";
+import { createStyles } from "../../../assets/styles/auth.styles";
+import { useTheme, useThemedStyles } from "../../../context/ThemeContext";
+
 
 export default function Page() {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(createStyles);
   const { signIn, setActive, isLoaded } = useSignIn();
   const router = useRouter();
 
@@ -63,7 +72,6 @@ export default function Page() {
       }
     }
   };
-  if (signingIn) return <SplashLoader message="Signing you in..." />;
 
   return (
     <KeyboardAwareScrollView
@@ -101,7 +109,10 @@ export default function Page() {
           placeholder="Enter email"
           placeholderTextColor="#9A8478"
           onFocus={() =>
-            setFieldErrors((p) => ([{...p, email: null},{...p, password: null}]))
+            setFieldErrors((p) => [
+              { ...p, email: null },
+              { ...p, password: null },
+            ])
           }
           onChangeText={(t) => {
             setEmailAddress(t);
@@ -122,7 +133,10 @@ export default function Page() {
           placeholderTextColor="#9A8478"
           secureTextEntry={true}
           onFocus={() =>
-            setFieldErrors((p) => ([{...p, email: null},{...p, password: null}]))
+            setFieldErrors((p) => [
+              { ...p, email: null },
+              { ...p, password: null },
+            ])
           }
           onChangeText={(t) => {
             setPassword(t);
@@ -133,8 +147,16 @@ export default function Page() {
           <Text style={styles.fieldErrorText}>{fieldErrors.password}</Text>
         )}
 
-        <TouchableOpacity style={styles.button} onPress={onSignInPress}>
-          <Text style={styles.buttonText}>Sign In</Text>
+        <TouchableOpacity
+          style={[styles.button, signingIn && { opacity: 0.7 }]}
+          onPress={onSignInPress}
+          disabled={signingIn}
+        >
+          {signingIn ? (
+            <ActivityIndicator color={COLORS.white} />
+          ) : (
+            <Text style={styles.buttonText}>Sign In</Text>
+          )}
         </TouchableOpacity>
 
         <View style={styles.footerContainer}>

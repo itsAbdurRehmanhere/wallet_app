@@ -1,13 +1,15 @@
 import { useClerk } from "@clerk/expo";
-import * as Linking from "expo-linking";
 import { TouchableOpacity } from "react-native";
-import { styles } from "../assets/styles/home.styles";
+import { createStyles } from "../assets/styles/home.styles";
 import { Ionicons } from "@expo/vector-icons";
-import { COLORS } from "../constants/colors";
 import ConfirmModal from "./ConfirmModal";
 import { useState } from "react";
+import { useTheme, useThemedStyles } from "../context/ThemeContext";
 
 export const SignOutButton = () => {
+
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(createStyles);
   // Use `useClerk()` to access the `signOut()` function
   const { signOut } = useClerk();
   const [showModal, setShowModal] = useState(false)

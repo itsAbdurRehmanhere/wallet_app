@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { Text, TextInput, TouchableOpacity, View } from "react-native";
-// import { useSignUp } from "@clerk/expo";
 import { useSignUp } from "@clerk/expo/legacy";
 import { useRouter } from "expo-router";
-import { styles } from "../../../assets/styles/auth.styles.js";
 import { Ionicons } from "@expo/vector-icons";
-import { COLORS } from "../../../constants/colors";
 import { Image } from "expo-image";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import { createStyles } from "../../../assets/styles/auth.styles.js";
+import { useTheme, useThemedStyles } from "../../../context/ThemeContext";
+
 
 export default function SignUpScreen() {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(createStyles);
   const { isLoaded, signUp, setActive } = useSignUp();
   const router = useRouter();
 

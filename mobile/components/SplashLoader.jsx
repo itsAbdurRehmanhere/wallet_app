@@ -1,8 +1,11 @@
 import { useEffect, useRef } from "react";
 import { View, Text, Image, ActivityIndicator, Animated, StyleSheet } from "react-native";
 import { COLORS } from "../constants/colors";
+import { useTheme, useThemedStyles } from "../context/ThemeContext";
 
 export default function SplashLoader({ message = "Loading...", overlay = false }) {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(createStyles);
   const fade = useRef(new Animated.Value(0)).current;
   const scale = useRef(new Animated.Value(0.85)).current;
 
@@ -25,7 +28,7 @@ export default function SplashLoader({ message = "Loading...", overlay = false }
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles= (COLORS) => StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: "center",

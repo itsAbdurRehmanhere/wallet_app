@@ -1,7 +1,6 @@
 import { ActivityIndicator, Modal, StyleSheet, Text, TouchableOpacity, View } from "react-native"
-import { COLORS } from "../constants/colors"
 import { Ionicons } from "@expo/vector-icons"
-
+import { useTheme, useThemedStyles } from "../context/ThemeContext";
 
 
 export default function ConfirmModal({
@@ -16,6 +15,8 @@ icon = "alert-circle-outline",
 onConfirm,
 onCancel,
 }){
+    const { colors: COLORS } = useTheme();
+    const styles = useThemedStyles(createStyles);
     const accent = destructive ? COLORS.expense : COLORS.primary
     return(
         <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
@@ -48,7 +49,7 @@ onCancel,
     )
 }
 
-const styles = StyleSheet.create({
+const createStyles = (COLORS) => StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: "rgba(0,0,0,0.45)", justifyContent: "center", padding: 24 },
   box: { backgroundColor: COLORS.card, borderRadius: 16, padding: 20 },
   title: { fontSize: 18, fontWeight: "700", color: COLORS.text, textAlign: "center", marginTop: 10 },

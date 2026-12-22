@@ -1,18 +1,22 @@
-import { SignedIn, SignedOut, useUser } from "@clerk/expo";
-import { Link, useFocusEffect, useRouter } from "expo-router";
+import { useUser } from "@clerk/expo";
+import { useFocusEffect, useRouter } from "expo-router";
 import { FlatList, Image, RefreshControl, Text, TouchableOpacity, View } from "react-native";
 import { SignOutButton } from "../../../components/SignOutButton";
 import { useTransactions } from "../../../hooks/useTransactions";
 import { useCallback, useState } from "react";
 import PageLoader from "../../../components/PageLoader";
-import { styles } from "../../../assets/styles/home.styles";
 import { Ionicons } from "@expo/vector-icons";
 import { BalanceCard } from "../../../components/BalanceCard";
 import { TransactionItem } from "../../../components/TransactionItem";
 import NoTransactionsFound from "../../../components/NoTransactionsFound";
 import ConfirmModal from "../../../components/ConfirmModal";
+import ThemeSwitcher from "../../../components/ThemeSwitcher";
+import { createStyles } from "../../../assets/styles/home.styles";
+import { useThemedStyles } from "../../../context/ThemeContext";
+
 
 export default function Page() {
+  const styles = useThemedStyles(createStyles);
   const { user } = useUser();
   const router = useRouter();
   const [refreshing, setRefreshing] = useState(false);
@@ -77,6 +81,7 @@ export default function Page() {
               <Ionicons name="add" size={20} color="#FFF" />
               <Text style={styles.addButtonText}>Add</Text>
             </TouchableOpacity>
+            <ThemeSwitcher />
             <SignOutButton />
           </View>
         </View>

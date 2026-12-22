@@ -3,16 +3,15 @@ import {
   Text,
   TouchableOpacity,
   TextInput,
-  ActivityIndicator,
 } from "react-native";
 import { useRouter } from "expo-router"; 
 import { useUser } from "@clerk/expo";
 import { useState } from "react";
 import { API_URL } from "../../../constants/api";
-import { styles } from "../../../assets/styles/create.styles";
-import { COLORS } from "../../../constants/colors";
 import { Ionicons } from "@expo/vector-icons";
-import SplashLoader from "../../../components/SplashLoader";
+import { createStyles } from "../../../assets/styles/create.styles";
+import { useTheme, useThemedStyles } from "../../../context/ThemeContext";
+
 
 const CATEGORIES = [
   { id: "food", name: "Food & Drinks", icon: "fast-food" },
@@ -25,6 +24,8 @@ const CATEGORIES = [
 ];
 
 const CreateScreen = () => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(createStyles);
   const router = useRouter();
   const { user } = useUser();
 
@@ -144,7 +145,7 @@ const CreateScreen = () => {
 
         {/* AMOUNT CONTAINER */}
         <View style={[styles.amountContainer, errors.amount && styles.inputError]}>
-          <Text style={styles.currencySymbol}>$</Text>
+          <Text style={styles.currencySymbol}>PKR</Text>
           <TextInput
             style={styles.amountInput}
             placeholder="0.00"
@@ -208,8 +209,6 @@ const CreateScreen = () => {
         </View>
         {errors.category && <Text style={styles.errorText}>{errors.category}</Text>}
       </View>
-
-      {isLoading && <SplashLoader overlay message="Saving transaction..."/>}
     </View>
   );
 };

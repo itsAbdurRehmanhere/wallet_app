@@ -1,10 +1,12 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Text, TouchableOpacity, View } from "react-native";
-import { styles } from "../assets/styles/home.styles";
-import { COLORS } from "../constants/colors";
 import { useRouter } from "expo-router";
+import { createStyles } from "../assets/styles/home.styles";
+import { useTheme, useThemedStyles } from "../context/ThemeContext";
 
 const NoTransactionsFound = () => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(createStyles);
   const router = useRouter();
 
   return (

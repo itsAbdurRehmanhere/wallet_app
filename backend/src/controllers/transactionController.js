@@ -59,32 +59,52 @@ export async function deleteTransaction(req, res) {
 }
 
 
+// export async function getUserSummary(req, res) {
+//     try{
+//         const{user_id} = req.params
+
+//         const balanceResult = await sql`
+//         SELECT COALESCE(SUM(amount),0) as balance FROM transactions WHERE user_id = ${user_id}
+//         `
+
+//         const incomeResult = await sql`
+//         SELECT COALESCE(SUM(amount),0) as income FROM transactions
+//         where user_id = ${user_id} AND amount > 0
+//         `
+
+//         const expensesResult = await sql`
+//         SELECT COALESCE(SUM(amount),0) as expenses FROM transactions
+//         where user_id = ${user_id} AND amount < 0
+//         `
+
+//         res.status(200).json({
+//             balance: balanceResult[0].balance,
+//             income: incomeResult[0].income,
+//             expenses: expensesResult[0].expenses,
+//         })
+
+//     }catch(error){
+//     console.log("Error getting the summary", error)
+//     res.status(500).json({message:"Internal Server error"})  
+//     }
+// }
+
 export async function getUserSummary(req, res) {
-    try{
-        const{user_id} = req.params
+  try {
+    const { user_id } = req.params;
 
-        const balanceResult = await sql`
-        SELECT COALESCE(SUM(amount),0) as balance FROM transactions WHERE user_id = ${user_id}
-        `
+    const result = await sql`
+      SELECT
+        COALESCE(SUM(amount), 0)                             AS balance,
+        COALESCE(SUM(amount) FILTER (WHERE amount > 0), 0)   AS income,
+        COALESCE(SUM(amount) FILTER (WHERE amount < 0), 0)   AS expenses
+      FROM transactions
+      WHERE user_id = ${user_id}
+    `;
 
-        const incomeResult = await sql`
-        SELECT COALESCE(SUM(amount),0) as income FROM transactions
-        where user_id = ${user_id} AND amount > 0
-        `
-
-        const expensesResult = await sql`
-        SELECT COALESCE(SUM(amount),0) as expenses FROM transactions
-        where user_id = ${user_id} AND amount < 0
-        `
-
-        res.status(200).json({
-            balance: balanceResult[0].balance,
-            income: incomeResult[0].income,
-            expenses: expensesResult[0].expenses,
-        })
-
-    }catch(error){
-    console.log("Error getting the summary", error)
-    res.status(500).json({message:"Internal Server error"})  
-    }
+    res.status(200).json(result[0]);
+  } catch (error) {
+    console.log("Error getting the summary", error);
+    res.status(500).json({ message: "Internal Server error" });
+  }
 }
